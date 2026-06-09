@@ -1,3 +1,2 @@
-SCREEN='Homepage'
-
-XML_PATH=f'data/xml/{SCREEN}.xml'
+XML_PATH=f'data/xml/'
+TREE_PATH=f'data/tree/'
