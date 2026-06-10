@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from core.xml_parser import NavigationNode
+    from core.xml.parser import NavigationNode
 
 
 def create_default_xml_if_not_exists(xml_path: str) -> bool:

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Optional
 
 from config.variables import XML_PATH
-from core.xml_parser import build_navigation_tree, NavigationNode, load_xml, extract_visible_items, merge_navigation_nodes
+from core.xml.parser import build_navigation_tree, NavigationNode, load_xml, extract_visible_items, merge_navigation_nodes
 from utils.appium.scroll import swipe_up
 
 if TYPE_CHECKING:
