@@ -1,0 +1,20 @@
+COMPONENT_TYPES = [
+    "screen",
+    "header",
+    "toolbar",
+    "scroll_container",
+    "section",
+    "setting_item",
+    "navigation_item",
+    "list",
+    "list_item",
+    "card",
+    "button",
+    "input",
+    "toggle",
+    "dropdown",
+    "tab",
+    "dialog",
+    "bottom_navigation",
+    "recycler_container"
+]
