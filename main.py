@@ -175,6 +175,10 @@ def main() -> None:
             ),
         )
 
+        crawler = OneHopCrawler(driver)
+        
+        crawler.crawl(tree)
+
         print(
             "\nFinished."
         )
