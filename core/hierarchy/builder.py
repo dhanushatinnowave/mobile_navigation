@@ -107,7 +107,11 @@ class HierarchyBuilder:
             metadata={
                 "title": title,
                 "summary": summary,
-                "resource_id": resource_id
+                "resource_id": resource_id,
+                "clickable": True,
+                "bounds": node.attributes.get("bounds"),
+                "class": node.attributes.get("class"),
+                "enabled": node.attributes.get("enabled")
             }
         )
     

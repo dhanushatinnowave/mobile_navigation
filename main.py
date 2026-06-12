@@ -12,9 +12,9 @@ from core.hierarchy.parser import (
     XMLParser,
 )
 
+from core.navigation.explorer import Explorer
 from utils.io import (
     save_tree_to_file,
-    save_xml_to_file,
 )
 
 from utils.scroll import (
@@ -120,19 +120,9 @@ def main() -> None:
             "storage/screens"
         )
 
-        xml_dir = (
-            storage_dir
-            / "xml"
-        )
-
         tree_dir = (
             storage_dir
             / "trees"
-        )
-
-        xml_dir.mkdir(
-            parents=True,
-            exist_ok=True,
         )
 
         tree_dir.mkdir(
@@ -140,17 +130,10 @@ def main() -> None:
             exist_ok=True,
         )
 
-        merged_xml_path = (
-            xml_dir / "home.xml"
-        )
-
-        save_xml_to_file(
-            last_xml,
-            str(merged_xml_path),
-        )
-
-        parser = XMLParser(
-            str(merged_xml_path)
+        parser = (
+            XMLParser.from_xml_string(
+                last_xml
+            )
         )
 
         raw_tree = (
@@ -171,13 +154,16 @@ def main() -> None:
             semantic_tree,
             str(
                 tree_dir
-                / "semantic_tree.json"
+                / "settings_home.json"
             ),
         )
 
-        crawler = OneHopCrawler(driver)
-        
-        crawler.crawl(tree)
+        explorer = Explorer(driver)
+
+        explorer.explore(
+            semantic_tree
+        )
+
 
         print(
             "\nFinished."

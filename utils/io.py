@@ -29,19 +29,6 @@ def save_tree_to_file(tree, file_path: str) -> None:
 
     print(f"Tree saved to {file_path}")
 
-def save_xml_to_file(xml_content: str, file_path: str) -> None:
-    """Save XML content to file.
-
-    Args:
-        xml_content: XML string to save
-        file_path: Path where XML file will be saved
-    """
-    Path(file_path).parent.mkdir(parents=True, exist_ok=True)
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(xml_content)
-    print(f"XML saved to {file_path}")
-
-
 def save_json_formatted(data: dict, file_path: str, indent: int = 2) -> None:
     """Save data to JSON file with proper formatting.
 

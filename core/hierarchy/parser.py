@@ -33,19 +33,28 @@ class XMLParser:
         self._node_counter = 0
 
     def xml_to_raw_tree(self) -> RawNode:
-        """
-        Convert XML into RawNode tree.
-        """
+        if hasattr(
+            self,
+            "_xml_content"
+        ):
 
-        tree = ET.parse(self.xml_path)
+            root_element = ET.fromstring(
+                self._xml_content
+            )
 
-        root_element = tree.getroot()
+        else:
+
+            tree = ET.parse(
+                self.xml_path
+            )
+
+            root_element = tree.getroot()
 
         return self._build_node(
             element=root_element,
             parent_id=None
         )
-
+    
     def _generate_node_id(self) -> str:
 
         node_id = f"node_{self._node_counter}"
@@ -80,3 +89,19 @@ class XMLParser:
             node.children.append(child_node)
 
         return node
+    
+    @classmethod
+    def from_xml_string(
+        cls,
+        xml_content: str
+    ) -> "XMLParser":
+
+        parser = cls.__new__(cls)
+
+        parser.xml_path = None
+
+        parser._node_counter = 0
+
+        parser._xml_content = xml_content
+
+        return parser
