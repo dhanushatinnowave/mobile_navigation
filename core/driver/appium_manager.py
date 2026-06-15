@@ -13,8 +13,8 @@ class AppiumManager:
                 "appium:deviceName": "emulator-5554",
                 "appium:platformVersion": "16",
                 "appium:appPackage": "com.android.settings",
-            "appium:appActivity": ".Settings"
-        })
+                "appium:appActivity": ".Settings"
+            })
 
             driver: AppiumWebDriver = webdriver.Remote(
                 "http://127.0.0.1:4723",

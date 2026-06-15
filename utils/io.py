@@ -28,16 +28,3 @@ def save_tree_to_file(tree, file_path: str) -> None:
         )
 
     print(f"Tree saved to {file_path}")
-
-def save_json_formatted(data: dict, file_path: str, indent: int = 2) -> None:
-    """Save data to JSON file with proper formatting.
-
-    Args:
-        data: Dictionary to serialize
-        file_path: Path where JSON file will be saved
-        indent: Number of spaces for indentation
-    """
-    Path(file_path).parent.mkdir(parents=True, exist_ok=True)
-    with open(file_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=indent, ensure_ascii=False)
-    print(f"JSON saved to {file_path}")
