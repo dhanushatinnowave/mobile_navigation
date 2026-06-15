@@ -13,7 +13,8 @@ from core.hierarchy.parser import (
     XMLParser,
 )
 
-from core.navigation.explorer import Explorer
+from core.navigation.crawler import OneHopCrawler
+from core.navigation.ordered_explorer import OrderedExplorer
 from utils.io import (
     save_tree_to_file,
 )
@@ -178,13 +179,13 @@ def main():
         )
 
 
-        explorer: Explorer = Explorer(
-            driver
-        )
+        # ---------------------------------
+        # Systematically explore all items
+        # ---------------------------------
 
-        explorer.explore(
-            semantic_tree
-        )
+        explorer = OrderedExplorer(driver)
+
+        explorer.explore_all(semantic_tree)
 
         print(
             "\nFinished."

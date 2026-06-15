@@ -52,34 +52,31 @@ class Explorer:
             )
 
             print(
-                f"\nClicking:"
-                f" {title}"
+                f"\n--- Checking: {title} ---"
             )
 
-            success = (
-                self.click_setting_item(
-                    item
-                )
-            )
+            # Bring it to the viewport before clicking
+            element = self.smart_locate_node(item)
 
-            if not success:
-
-                print(
-                    f"Failed to locate: "
-                    f"{title}"
-                )
-
+            if element is None:
+                print(f"Skipping {title}: Could not scroll to it")
                 continue
 
-            sleep(2)
+            print(f"Clicking: {title}")
+            element.click()
+
+            sleep(3) # Wait for page load
 
             self.capture_child_screen(
                 item
             )
 
+            # RESET state in the child screen if needed (Future improvement)
+            # swipe_to_top(self.driver) 
+
             self.go_back()
 
-            sleep(2)
+            sleep(3) # Wait for home screen to stabilize
 
     def find_setting_items(
         self,
@@ -134,28 +131,44 @@ class Explorer:
         if not bounds_str:
             return self.locate_node(node)
 
-        _, target_top, _, target_bottom = _parse_bounds(bounds_str)
+        coords = _parse_bounds(bounds_str)
+        if not coords:
+            return self.locate_node(node)
+            
+        _, target_top, _, target_bottom = coords
         target_center_y = (target_top + target_bottom) // 2
 
         window_size = self.driver.get_window_size()
         screen_height = window_size['height']
+        comfort_center = screen_height // 2
 
-        for _ in range(max_swipes):
+        print(f"Target Y: {target_center_y}, Screen Height: {screen_height}")
+
+        for i in range(max_swipes):
             element = self.locate_node(node)
             if element:
+                # Get actual element location on screen
                 loc = element.location
-                # If element is visible on screen, return it
-                if 0 <= loc['y'] <= screen_height:
+                size = element.size
+                el_top = loc['y']
+                el_bottom = loc['y'] + size['height']
+                
+                # Check if it's reasonably visible (not hidden behind header/footer)
+                if el_top >= 200 and el_bottom <= screen_height - 200:
+                    print(f"Found {node.metadata.get('title')} in viewport")
                     return element
+                else:
+                    print(f"Found but outside comfortable viewport. Adjusting...")
             
-            # If not found or not visible, determine direction based on bounds
-            # If target_center_y is greater than screen_height, it's likely below
-            if target_center_y > screen_height:
-                swipe_up(self.driver) # Swipe up to move content up (scroll down)
+            # Decide direction based on where the element IS relative to where we WANT it (the center)
+            if target_center_y > comfort_center:
+                print(f"Swiping UP (Scroll Down) towards target bottom Attempt {i+1}")
+                swipe_up(self.driver) 
             else:
-                swipe_down(self.driver) # Swipe down to move content down (scroll up)
+                print(f"Swiping DOWN (Scroll Up) towards target top Attempt {i+1}")
+                swipe_down(self.driver) 
             
-            sleep(0.5)
+            sleep(1)
 
         return None
 
