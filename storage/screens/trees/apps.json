@@ -1,0 +1,141 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": null,
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": "true"
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Appium Settings",
+                "summary": "3 hours ago",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,846][1280,1080]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "See all 30 apps",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1080][1280,1257]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Default apps",
+                "summary": "Chrome, Phone, and Messages",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1410][1280,1644]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Screen time",
+                "summary": "1 hr, 30 min today",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1644][1280,1878]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Cloud media app",
+                "summary": "Google Photos",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1878][1280,2112]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Contacts storage",
+                "summary": "No default set",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2112][1280,2346]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Unused apps",
+                "summary": "0 unused apps",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2346][1280,2580]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "App battery usage",
+                "summary": "Set battery usage for apps",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2580][1280,2784]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

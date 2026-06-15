@@ -1,0 +1,128 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": null,
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": "true"
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Brightness level",
+                "summary": "83%",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,846][1280,1080]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Lock screen",
+                "summary": "Show all notification content",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1233][1280,1467]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Screen timeout",
+                "summary": "Not set",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1467][1280,1701]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Dark theme",
+                "summary": "Will turn on when Bedtime starts",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1854][1280,2088]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Screen saver",
+                "summary": "On / Clock",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2088][1280,2322]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Display size and text",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2322][1280,2499]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Navigation mode",
+                "summary": "Gesture navigation",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2499][1280,2733]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,13 +2,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 
-from appium.webdriver.webdriver import (
-    WebDriver as AppiumWebDriver,
-)
-
-from appium.webdriver.common.appiumby import (
-    AppiumBy,
-)
+from appium.webdriver.common.appiumby import AppiumBy
 
 
 TOP_THRESHOLD = 150
@@ -16,8 +10,8 @@ MAX_ANCHOR_ATTEMPTS = 10
 
 
 def swipe_up(
-    driver: AppiumWebDriver,
-) -> None:
+    driver,
+):
 
     size = driver.get_window_size()
 
@@ -25,23 +19,60 @@ def swipe_up(
     height = size["height"]
 
     start_x = width // 2
-    start_y = int(height * 0.80)
+    start_y = int(height * 0.70)
 
     end_x = width // 2
-    end_y = int(height * 0.20)
+    end_y = int(height * 0.30)
 
     driver.swipe(
         start_x,
         start_y,
         end_x,
         end_y,
-        500,
+        600,
     )
 
 
+def swipe_down(
+    driver,
+):
+    """Swipe from top to bottom."""
+    size = driver.get_window_size()
+    width = size["width"]
+    height = size["height"]
+
+    start_x = width // 2
+    start_y = int(height * 0.30)
+    end_x = width // 2
+    end_y = int(height * 0.70)
+
+    driver.swipe(
+        start_x,
+        start_y,
+        end_x,
+        end_y,
+        600,
+    )
+
+
+def swipe_to_top(
+    driver,
+    max_swipes=10
+):
+    """Keep swiping down until the top of the list is reached."""
+    last_xml = ""
+    for _ in range(max_swipes):
+        current_xml = driver.page_source
+        if current_xml == last_xml:
+            break
+        last_xml = current_xml
+        swipe_down(driver)
+        time.sleep(0.5)
+
+
 def _parse_bounds(
-    bounds: str,
-) -> tuple[int, int, int, int]:
+    bounds,
+):
 
     values = list(
         map(
@@ -62,8 +93,8 @@ def _parse_bounds(
 
 
 def _is_meaningful_node(
-    node: ET.Element,
-) -> bool:
+    node,
+):
 
     text = (
         node.attrib.get(
@@ -95,8 +126,8 @@ def _is_meaningful_node(
 
 
 def get_last_visible_anchor(
-    xml: str,
-) -> dict | None:
+    xml,
+):
 
     root = ET.fromstring(xml)
 
@@ -155,8 +186,8 @@ def get_last_visible_anchor(
 
 
 def find_anchor_element(
-    driver: AppiumWebDriver,
-    anchor: dict,
+    driver,
+    anchor,
 ):
 
     resource_id = anchor.get(
@@ -202,9 +233,9 @@ def find_anchor_element(
 
 
 def scroll_using_anchor(
-    driver: AppiumWebDriver,
-    anchor: dict,
-) -> bool:
+    driver,
+    anchor,
+):
 
     element = find_anchor_element(
         driver,
@@ -260,9 +291,9 @@ def scroll_using_anchor(
 
 
 def extract_unique_nodes(
-    xml: str,
-    known_nodes: set,
-) -> list[dict]:
+    xml,
+    known_nodes,
+):
 
     root = ET.fromstring(xml)
 

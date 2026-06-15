@@ -3,25 +3,12 @@ from __future__ import annotations
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from dataclasses import dataclass, field
-from typing import Optional, Dict
-
-
-@dataclass
-class RawNode:
-    node_id: str
-    tag: str
-
-    attributes: Dict[str, str]
-
-    parent_id: Optional[str] = None
-
-    children: list["RawNode"] = field(default_factory=list)
+from core.hierarchy._types import RawNode
 
 
 class XMLParser:
 
-    def __init__(self, xml_path: str):
+    def __init__(self, xml_path):
 
         self.xml_path = Path(xml_path)
 
@@ -31,12 +18,13 @@ class XMLParser:
             )
 
         self._node_counter = 0
+        self._xml_content = None
 
-    def xml_to_raw_tree(self) -> RawNode:
+    def xml_to_raw_tree(self):
         if hasattr(
             self,
             "_xml_content"
-        ):
+        ) and self._xml_content:
 
             root_element = ET.fromstring(
                 self._xml_content

@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 from core.driver.appium_manager import (
@@ -21,9 +22,12 @@ from utils.scroll import (
     get_last_visible_anchor,
     scroll_using_anchor,
     extract_unique_nodes,
+    swipe_up,
+    swipe_to_top,
 )
 
-def main() -> None:
+
+def main():
 
     driver = None
 
@@ -36,6 +40,16 @@ def main() -> None:
         driver = (
             session.create_driver()
         )
+
+        assert driver is not None, "Failed to create Appium driver"
+
+        # Give the app a moment to stabilize
+        print("\nWaiting for app to load...")
+        time.sleep(3)
+
+        # Ensure we start at the top before crawling
+        print("\nSwiping to top...")
+        swipe_to_top(driver)
 
         print(
             "\nStarting crawl..."
@@ -163,7 +177,8 @@ def main() -> None:
             ),
         )
 
-        explorer = Explorer(
+
+        explorer: Explorer = Explorer(
             driver
         )
 

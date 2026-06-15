@@ -1,4 +1,4 @@
-from core.hierarchy.parser import RawNode
+from core.hierarchy._types import RawNode
 from core.hierarchy.models import SemanticNode
 
 
@@ -23,8 +23,8 @@ class HierarchyBuilder:
 
     def build(
         self,
-        root: RawNode
-    ) -> SemanticNode:
+        root
+    ):
 
         screen = SemanticNode(
             node_type="screen"
@@ -39,8 +39,8 @@ class HierarchyBuilder:
     
     def _is_scroll_container(
         self,
-        node: RawNode
-    ) -> bool:
+        node
+    ):
 
         if node.attributes.get("scrollable") == "true":
             return True
@@ -58,8 +58,8 @@ class HierarchyBuilder:
     
     def _is_clickable(
         self,
-        node: RawNode
-    ) -> bool:
+        node
+    ):
 
         return node.attributes.get(
             "clickable"
@@ -67,8 +67,8 @@ class HierarchyBuilder:
     
     def _extract_texts(
         self,
-        node: RawNode
-    ) -> list[str]:
+        node
+    ):
 
         texts = []
 
@@ -86,8 +86,8 @@ class HierarchyBuilder:
     
     def _build_setting_item(
         self,
-        node: RawNode
-    ) -> SemanticNode:
+        node
+    ):
 
         texts = self._extract_texts(node)
 
@@ -97,7 +97,7 @@ class HierarchyBuilder:
 
         if len(texts) > 1:
             summary = texts[1]
-
+        
         resource_id = node.attributes.get(
             "resource-id"
         )
@@ -117,8 +117,8 @@ class HierarchyBuilder:
     
     def _walk(
         self,
-        raw: RawNode,
-        parent: SemanticNode
+        raw,
+        parent
     ):
 
         if self._is_scroll_container(raw):

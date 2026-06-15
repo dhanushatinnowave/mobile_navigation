@@ -1,0 +1,141 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": null,
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": "true"
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "This device",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,693][1280,909]",
+                "class": "android.widget.RelativeLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Free up space",
+                "summary": "Go to Files app to manage and free up space",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1261][1280,1573]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Images",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1573][1280,1786]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Videos",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1786][1280,1999]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Audio",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1999][1280,2212]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Apps",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2212][1280,2425]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Games",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2425][1280,2638]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Documents",
+                "summary": "0 B",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2638][1280,2784]",
+                "class": "android.widget.LinearLayout",
+                "enabled": "true"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

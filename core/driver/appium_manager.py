@@ -1,13 +1,12 @@
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
-from appium.webdriver.webdriver import WebDriver as AppiumWebDriver
 
 class AppiumManager:
 
-    def create_driver(self) -> AppiumWebDriver:
+    def create_driver(self):
         # Code to start Appium server
         try:
-            options: UiAutomator2Options = UiAutomator2Options().load_capabilities({
+            options = UiAutomator2Options().load_capabilities({
                 "platformName": "Android",
                 "appium:automationName": "UiAutomator2",
                 "appium:deviceName": "emulator-5554",
@@ -16,7 +15,7 @@ class AppiumManager:
                 "appium:appActivity": ".Settings"
             })
 
-            driver: AppiumWebDriver = webdriver.Remote(
+            driver = webdriver.Remote(
                 "http://127.0.0.1:4723",
                 options=options
             )
@@ -27,7 +26,7 @@ class AppiumManager:
             print(f"Error occurred while creating Appium driver: {e}")
             raise
 
-    def stop_driver(self, driver: AppiumWebDriver) -> None:
+    def stop_driver(self, driver):
         # Code to stop Appium server
         driver.quit()
         print("Appium driver stopped successfully.")

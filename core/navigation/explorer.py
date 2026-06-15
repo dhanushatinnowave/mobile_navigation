@@ -1,9 +1,16 @@
+from __future__ import annotations
 from time import sleep
 
 from appium.webdriver.common.appiumby import AppiumBy
 
 from core.hierarchy.models import (
     SemanticNode,
+)
+
+from utils.scroll import (
+    swipe_up,
+    swipe_down,
+    _parse_bounds,
 )
 
 
@@ -17,7 +24,7 @@ class Explorer:
 
     def explore(
         self,
-        root: SemanticNode,
+        root,
     ):
 
         setting_items = (
@@ -76,13 +83,13 @@ class Explorer:
 
     def find_setting_items(
         self,
-        root: SemanticNode,
+        root,
     ):
 
         results = []
 
         def walk(
-            node: SemanticNode,
+            node,
         ):
 
             if (
@@ -103,11 +110,11 @@ class Explorer:
 
     def click_setting_item(
         self,
-        node: SemanticNode,
-    ) -> bool:
+        node,
+    ):
 
         element = (
-            self.locate_node(
+            self.smart_locate_node(
                 node
             )
         )
@@ -119,9 +126,42 @@ class Explorer:
 
         return True
 
+    def smart_locate_node(self, node, max_swipes=15):
+        """Locate a node by swiping up or down based on its metadata bounds."""
+        metadata = node.metadata
+        bounds_str = metadata.get("bounds")
+        
+        if not bounds_str:
+            return self.locate_node(node)
+
+        _, target_top, _, target_bottom = _parse_bounds(bounds_str)
+        target_center_y = (target_top + target_bottom) // 2
+
+        window_size = self.driver.get_window_size()
+        screen_height = window_size['height']
+
+        for _ in range(max_swipes):
+            element = self.locate_node(node)
+            if element:
+                loc = element.location
+                # If element is visible on screen, return it
+                if 0 <= loc['y'] <= screen_height:
+                    return element
+            
+            # If not found or not visible, determine direction based on bounds
+            # If target_center_y is greater than screen_height, it's likely below
+            if target_center_y > screen_height:
+                swipe_up(self.driver) # Swipe up to move content up (scroll down)
+            else:
+                swipe_down(self.driver) # Swipe down to move content down (scroll up)
+            
+            sleep(0.5)
+
+        return None
+
     def capture_child_screen(
         self,
-        node: SemanticNode,
+        node,
     ):
 
         from pathlib import Path
