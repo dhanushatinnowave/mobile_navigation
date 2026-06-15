@@ -178,6 +178,10 @@ def main():
             ),
         )
 
+        # Reset home view to top before starting exploration
+        print("\nResetting Home view to top...")
+        swipe_to_top(driver)
+
 
         # ---------------------------------
         # Systematically explore all items

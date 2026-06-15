@@ -18,25 +18,12 @@
     {
       "node_type": "setting_item",
       "metadata": {
-        "title": "by by by by by by by by by by by",
+        "title": "Search settings",
         "summary": null,
         "resource_id": "com.google.android.settings.intelligence:id/open_search_view_edit_text",
         "clickable": true,
-        "bounds": "[144,156][1112,372]",
+        "bounds": "[144,156][1280,372]",
         "class": "android.widget.EditText",
-        "enabled": "true"
-      },
-      "children": []
-    },
-    {
-      "node_type": "setting_item",
-      "metadata": {
-        "title": null,
-        "summary": null,
-        "resource_id": "com.google.android.settings.intelligence:id/open_search_view_clear_button",
-        "clickable": true,
-        "bounds": "[1112,180][1280,348]",
-        "class": "android.widget.ImageButton",
         "enabled": "true"
       },
       "children": []
@@ -54,43 +41,7 @@
             "scrollable": true,
             "resource_id": "com.google.android.settings.intelligence:id/main_content_scrollable_container"
           },
-          "children": [
-            {
-              "node_type": "scroll_container",
-              "metadata": {
-                "scrollable": true,
-                "resource_id": "com.google.android.settings.intelligence:id/list_results"
-              },
-              "children": [
-                {
-                  "node_type": "setting_item",
-                  "metadata": {
-                    "title": "When you receive many notifications within a short time, your device will lower its volume and minimize alerts for up to 1 minute. Calls, alarms, and priority conversations are not affected. \n\nNotifications received during the cooldown can be found by pulling down from the top of the screen.",
-                    "summary": "Notifications > Notification cooldown",
-                    "resource_id": null,
-                    "clickable": true,
-                    "bounds": "[0,375][1280,703]",
-                    "class": "android.widget.LinearLayout",
-                    "enabled": "true"
-                  },
-                  "children": []
-                },
-                {
-                  "node_type": "setting_item",
-                  "metadata": {
-                    "title": "Search Support for \"by by by by by by by by by by by\"",
-                    "summary": null,
-                    "resource_id": null,
-                    "clickable": true,
-                    "bounds": "[0,703][1280,883]",
-                    "class": "android.widget.LinearLayout",
-                    "enabled": "true"
-                  },
-                  "children": []
-                }
-              ]
-            }
-          ]
+          "children": []
         }
       ]
     }

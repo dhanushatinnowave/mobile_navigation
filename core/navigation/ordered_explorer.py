@@ -49,29 +49,40 @@ class OrderedExplorer:
     def _locate_and_click(self, target_node):
         """
         Ensures the element is in the current XML. 
-        If not, it scrolls exactly like the Crawler (bringing bottom items to top).
+        If not, it scrolls down (swipe up) one viewport at a time.
         """
         title = target_node.metadata.get("title")
         res_id = target_node.metadata.get("resource_id")
         
-        max_scroll_attempts = 10
+        max_scroll_attempts = 15
         for attempt in range(max_scroll_attempts):
-            # Check current view
             element = self._find_element_in_current_dom(title, res_id)
             
             if element:
-                # Basic visibility check (Appium's is_displayed)
                 if element.is_displayed():
+                    # Move slightly down if it's too close to the top/bottom edges
+                    self._ensure_comfortable_visibility(element)
                     element.click()
                     return True
 
-            # If not found or not clickable, scroll down (swipe up) 
-            # to bring new items into view, just like the Crawler.
             print(f"Item '{title}' not visible. Scrolling down (Attempt {attempt + 1})...")
             swipe_up(self.driver)
-            sleep(2) # Wait for UI to settle
+            sleep(1.5)
 
         return False
+
+    def _ensure_comfortable_visibility(self, element):
+        """Simple check to make sure the element isn't partially obscured."""
+        loc = element.location
+        size = self.driver.get_window_size()
+        height = size['height']
+        
+        if loc['y'] < 200:
+            swipe_down(self.driver)
+            sleep(1)
+        elif loc['y'] > height - 300:
+            swipe_up(self.driver)
+            sleep(1)
 
     def _find_element_in_current_dom(self, title, res_id):
         """Attempts to find the element in the live DOM."""
@@ -98,40 +109,15 @@ class OrderedExplorer:
         """
         Logic for the sub-page: 
         1. Wait for load.
-        2. Perform FULL crawl of the sub-page (scroll to bottom).
-        3. Reset sub-page view (swipe to top).
-        4. Back to return to Home.
+        2. Capture ONLY the current single viewport.
+        3. Use a robust go_back method to return to Home.
         """
-        from utils.scroll import get_last_visible_anchor, scroll_using_anchor, extract_unique_nodes
-
-        sleep(3)
-        print(f"--- [Sub-Screen] Crawling: {parent_title} ---")
+        sleep(2)
+        print(f"--- [Sub-Screen] Capturing Viewport for: {parent_title} ---")
         
-        all_nodes = []
-        last_xml = ""
-        unique_keys = {"text", "resource_id", "class"}
-
-        # Perform a full crawl of the sub-screen exactly like the main crawler
-        while True:
-            current_xml = self.driver.page_source
-            if current_xml == last_xml:
-                break
-            
-            last_xml = current_xml
-            new_nodes = extract_unique_nodes(current_xml, unique_keys)
-            all_nodes.extend(new_nodes)
-            
-            anchor = get_last_visible_anchor(current_xml)
-            if anchor is None:
-                break
-                
-            scroll_using_anchor(self.driver, anchor)
-            sleep(1)
-
-        print(f"Captured {len(all_nodes)} nodes from sub-screen.")
-
-        # Save the full crawl results
-        parser = XMLParser.from_xml_string(last_xml) # Use the last state or reconstruct from all_nodes
+        # Capture current viewport logic
+        xml = self.driver.page_source
+        parser = XMLParser.from_xml_string(xml)
         raw_tree = parser.xml_to_raw_tree()
         semantic_tree = HierarchyBuilder().build(raw_tree)
         
@@ -139,16 +125,34 @@ class OrderedExplorer:
         output_path = Path("storage/screens/trees") / f"{safe_name}.json"
         save_tree_to_file(semantic_tree, str(output_path))
         
-        # Reset sub-page before leaving
-        print("Resetting sub-screen view to top...")
-        swipe_to_top(self.driver)
-        sleep(1)
-        
-        # Go back ONLY after the full process is done
+        # Go back immediately after viewport capture
         print("Returning to Home...")
-        self.driver.back()
-        sleep(3) # Wait for Home to stabilize
+        self._go_back()
+        sleep(2) # Wait for Home to stabilize
 
     def _go_back(self):
-        """Generic back button handler."""
-        self.driver.back()
+        """Robust back button handler that checks for common navigation buttons."""
+        from appium.webdriver.common.appiumby import AppiumBy
+        
+        candidates = [
+            "Navigate up",
+            "Back",
+        ]
+
+        # 1. Try accessibility IDs (standard Android back buttons)
+        for desc in candidates:
+            try:
+                button = self.driver.find_element(
+                    AppiumBy.ACCESSIBILITY_ID,
+                    desc,
+                )
+                button.click()
+                return
+            except:
+                pass
+
+        # 2. Try the physical/system back button if internal buttons fail
+        try:
+            self.driver.back()
+        except Exception as e:
+            print(f"Warning: System back also failed: {e}")
