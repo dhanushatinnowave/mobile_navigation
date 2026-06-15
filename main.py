@@ -23,7 +23,6 @@ from utils.scroll import (
     extract_unique_nodes,
 )
 
-
 def main() -> None:
 
     driver = None
@@ -40,6 +39,15 @@ def main() -> None:
 
         print(
             "\nStarting crawl..."
+        )
+
+        # ---------------------------------
+        # Capture Settings home page once.
+        # This will be used for navigation.
+        # ---------------------------------
+
+        home_xml = (
+            driver.page_source
         )
 
         unique_keys = set()
@@ -103,14 +111,6 @@ def main() -> None:
                 f"{anchor['text']}"
             )
 
-            #
-            # IMPORTANT:
-            #
-            # We no longer stop crawling based on
-            # scroll_using_anchor() result.
-            #
-            # The source of truth is XML change.
-            #
             scroll_using_anchor(
                 driver,
                 anchor,
@@ -130,9 +130,14 @@ def main() -> None:
             exist_ok=True,
         )
 
+        # ---------------------------------
+        # Build tree from ORIGINAL
+        # Settings home page.
+        # ---------------------------------
+
         parser = (
             XMLParser.from_xml_string(
-                last_xml
+                home_xml
             )
         )
 
@@ -158,12 +163,13 @@ def main() -> None:
             ),
         )
 
-        explorer = Explorer(driver)
+        explorer = Explorer(
+            driver
+        )
 
         explorer.explore(
             semantic_tree
         )
-
 
         print(
             "\nFinished."
@@ -183,6 +189,6 @@ def main() -> None:
                 "\nDriver closed."
             )
 
-
+            
 if __name__ == "__main__":
     main()

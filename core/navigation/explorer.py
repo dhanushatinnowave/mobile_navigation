@@ -193,35 +193,28 @@ class Explorer:
             f" {output_path}"
         )
 
-    def go_back(
-        self,
-    ):
+    def go_back(self):
+        candidates = [
+            "Navigate up",
+            "Back",
+        ]
 
-        print(
-            "\nReturning home..."
-        )
-
-        try:
-
-            navigate_up = (
-                self.driver.find_element(
+        for desc in candidates:
+            try:
+                button = self.driver.find_element(
                     AppiumBy.ACCESSIBILITY_ID,
-                    "Navigate up",
+                    desc,
                 )
-            )
 
-            navigate_up.click()
+                button.click()
+                return
 
-        except Exception:
+            except Exception:
+                pass
 
-            print(
-                "Navigate up button "
-                "not found."
-            )
-
-            return
-
-        sleep(2)
+        raise Exception(
+            "Back button not found"
+        )
 
     def locate_node(
         self,
