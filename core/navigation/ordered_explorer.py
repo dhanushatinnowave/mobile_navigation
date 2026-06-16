@@ -58,7 +58,7 @@ class OrderedExplorer:
         title = target_node.metadata.get("title")
         res_id = target_node.metadata.get("resource_id")
         
-        for attempt in range(15):
+        for attempt in range(3):
             element = self._find_element(title, res_id)
             if element and element.is_displayed():
                 self._ensure_visibility(element)
