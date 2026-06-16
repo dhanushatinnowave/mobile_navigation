@@ -18,7 +18,7 @@
             "clickable": true,
             "bounds": "[48,180][1232,396]",
             "class": "android.widget.LinearLayout",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -45,7 +45,7 @@
                     "clickable": true,
                     "bounds": "[0,444][1280,726]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -58,7 +58,7 @@
                     "clickable": true,
                     "bounds": "[0,726][1280,960]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -71,7 +71,7 @@
                     "clickable": true,
                     "bounds": "[0,960][1280,1242]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -84,7 +84,7 @@
                     "clickable": true,
                     "bounds": "[0,1242][1280,1476]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -97,7 +97,7 @@
                     "clickable": true,
                     "bounds": "[0,1476][1280,1710]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -110,7 +110,7 @@
                     "clickable": true,
                     "bounds": "[0,1710][1280,1944]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -123,7 +123,7 @@
                     "clickable": true,
                     "bounds": "[0,1944][1280,2178]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -136,7 +136,7 @@
                     "clickable": true,
                     "bounds": "[0,2178][1280,2412]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -149,7 +149,7 @@
                     "clickable": true,
                     "bounds": "[0,2412][1280,2694]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 },
@@ -162,7 +162,7 @@
                     "clickable": true,
                     "bounds": "[0,2694][1280,2784]",
                     "class": "android.widget.LinearLayout",
-                    "enabled": "true"
+                    "enabled": true
                   },
                   "children": []
                 }

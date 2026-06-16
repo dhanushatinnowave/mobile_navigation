@@ -12,13 +12,13 @@
         {
           "node_type": "setting_item",
           "metadata": {
-            "title": null,
+            "title": "Unknown Item",
             "summary": null,
             "resource_id": null,
             "clickable": true,
             "bounds": "[0,156][168,324]",
             "class": "android.widget.ImageButton",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -33,12 +33,12 @@
               "node_type": "setting_item",
               "metadata": {
                 "title": "Appium Settings",
-                "summary": "4 hours ago",
+                "summary": "55 minutes ago",
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[0,846][1280,1080]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -51,7 +51,7 @@
                 "clickable": true,
                 "bounds": "[0,1080][1280,1257]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -64,7 +64,7 @@
                 "clickable": true,
                 "bounds": "[0,1410][1280,1644]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -72,12 +72,12 @@
               "node_type": "setting_item",
               "metadata": {
                 "title": "Screen time",
-                "summary": "1 hr, 47 min today",
+                "summary": "40 minutes today",
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[0,1644][1280,1878]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -90,7 +90,7 @@
                 "clickable": true,
                 "bounds": "[0,1878][1280,2112]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -103,7 +103,7 @@
                 "clickable": true,
                 "bounds": "[0,2112][1280,2346]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -116,7 +116,7 @@
                 "clickable": true,
                 "bounds": "[0,2346][1280,2580]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -129,7 +129,7 @@
                 "clickable": true,
                 "bounds": "[0,2580][1280,2784]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             }

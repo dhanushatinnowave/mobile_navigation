@@ -1,42 +1,34 @@
+"""
+Name: scroll.py
+Description: Utility functions for Appium screen interactions, including swiping, scrolling to top, and unique node extraction.
+Used by: main.py, core/navigation/ordered_explorer.py
+"""
+
 import re
 import time
+from typing import Tuple, List, Set, Optional, Dict
 import xml.etree.ElementTree as ET
 
-from appium.webdriver.common.appiumby import AppiumBy
-
+from _types.types import Driver
 
 TOP_THRESHOLD = 150
 MAX_ANCHOR_ATTEMPTS = 10
 
-
-def swipe_up(
-    driver,
-):
-
+def swipe_up(driver: Driver) -> None:
+    """Performs a vertical swipe from bottom to top (scrolling down)."""
     size = driver.get_window_size()
-
     width = size["width"]
     height = size["height"]
 
     start_x = width // 2
     start_y = int(height * 0.70)
-
     end_x = width // 2
     end_y = int(height * 0.30)
 
-    driver.swipe(
-        start_x,
-        start_y,
-        end_x,
-        end_y,
-        600,
-    )
+    driver.swipe(start_x, start_y, end_x, end_y, 600)
 
-
-def swipe_down(
-    driver,
-):
-    """Swipe from top to bottom."""
+def swipe_down(driver: Driver) -> None:
+    """Performs a vertical swipe from top to bottom (scrolling up)."""
     size = driver.get_window_size()
     width = size["width"]
     height = size["height"]
@@ -46,20 +38,10 @@ def swipe_down(
     end_x = width // 2
     end_y = int(height * 0.70)
 
-    driver.swipe(
-        start_x,
-        start_y,
-        end_x,
-        end_y,
-        600,
-    )
+    driver.swipe(start_x, start_y, end_x, end_y, 600)
 
-
-def swipe_to_top(
-    driver,
-    max_swipes=10
-):
-    """Keep swiping down until the top of the list is reached."""
+def swipe_to_top(driver: Driver, max_swipes: int = 10) -> None:
+    """Continually swipes down until the top of the content is reached."""
     last_xml = ""
     for _ in range(max_swipes):
         current_xml = driver.page_source
@@ -69,274 +51,47 @@ def swipe_to_top(
         swipe_down(driver)
         time.sleep(0.5)
 
+def parse_bounds(bounds_str: str) -> Tuple[int, int, int, int]:
+    """Parses Android layout bounds string '[x1,y1][x2,y2]' into a tuple of ints."""
+    values = list(map(int, re.findall(r"\d+", bounds_str)))
+    return (values[0], values[1], values[2], values[3])
 
-def _parse_bounds(
-    bounds,
-):
-
-    values = list(
-        map(
-            int,
-            re.findall(
-                r"\d+",
-                bounds,
-            ),
-        )
-    )
-
-    return (
-        values[0],
-        values[1],
-        values[2],
-        values[3],
-    )
-
-
-def _is_meaningful_node(
-    node,
-):
-
-    text = (
-        node.attrib.get(
-            "text",
-            "",
-        )
-        .strip()
-    )
-
-    resource_id = (
-        node.attrib.get(
-            "resource-id",
-            "",
-        )
-        .strip()
-    )
-
-    if not text:
-        return False
-
-    if (
-        resource_id.endswith(
-            "summary"
-        )
-    ):
-        return False
-
-    return True
-
-
-def get_last_visible_anchor(
-    xml,
-):
-
-    root = ET.fromstring(xml)
-
-    candidates = []
-
-    for node in root.iter():
-
-        if not _is_meaningful_node(
-            node
-        ):
-            continue
-
-        bounds = node.attrib.get(
-            "bounds"
-        )
-
-        if not bounds:
-            continue
-
-        (
-            _,
-            top,
-            _,
-            bottom,
-        ) = _parse_bounds(
-            bounds
-        )
-
-        candidates.append(
-            {
-                "class": node.attrib.get(
-                    "class",
-                    "",
-                ),
-                "text": node.attrib.get(
-                    "text",
-                    "",
-                ),
-                "resource_id": node.attrib.get(
-                    "resource-id",
-                    "",
-                ),
-                "top": top,
-                "bottom": bottom,
-            }
-        )
-
-    if not candidates:
-        return None
-
-    candidates.sort(
-        key=lambda x: x["bottom"]
-    )
-
-    return candidates[-1]
-
-
-def find_anchor_element(
-    driver,
-    anchor,
-):
-
-    resource_id = anchor.get(
-        "resource_id",
-        ""
-    )
-
-    text = anchor.get(
-        "text",
-        ""
-    )
-
-    if resource_id and text:
-
-        xpath = (
-            f"//*[@resource-id='{resource_id}' "
-            f"and @text='{text}']"
-        )
-
-        matches = driver.find_elements(
-            AppiumBy.XPATH,
-            xpath,
-        )
-
-        if matches:
-            return matches[0]
-
-    if text:
-
-        xpath = (
-            f"//*[@text='{text}']"
-        )
-
-        matches = driver.find_elements(
-            AppiumBy.XPATH,
-            xpath,
-        )
-
-        if matches:
-            return matches[0]
-
-    return None
-
-
-def scroll_using_anchor(
-    driver,
-    anchor,
-):
-
-    element = find_anchor_element(
-        driver,
-        anchor,
-    )
-
-    if element is None:
-        return False
-
-    previous_y = (
-        element.location["y"]
-    )
-
-    for _ in range(
-        MAX_ANCHOR_ATTEMPTS
-    ):
-
-        swipe_up(driver)
-
-        time.sleep(0.8)
-
-        element = (
-            find_anchor_element(
-                driver,
-                anchor,
-            )
-        )
-
-        if element is None:
-            return True
-
-        current_y = (
-            element.location["y"]
-        )
-
-        if (
-            current_y
-            <= TOP_THRESHOLD
-        ):
-            return True
-
-        if abs(
-            previous_y
-            - current_y
-        ) < 10:
-            return False
-
-        previous_y = (
-            current_y
-        )
-
-    return True
-
-
-def extract_unique_nodes(
-    xml,
-    known_nodes,
-):
-
-    root = ET.fromstring(xml)
-
+def extract_unique_nodes(xml_content: str, seen_keys: Set[str]) -> List[Dict]:
+    """Extracts unique nodes from XML that have not been seen before, based on text/res-id."""
+    root = ET.fromstring(xml_content)
     new_nodes = []
-
+    
     for node in root.iter():
-
-        key = (
-            node.attrib.get(
-                "class",
-                "",
-            ),
-            node.attrib.get(
-                "resource-id",
-                "",
-            ),
-            node.attrib.get(
-                "text",
-                "",
-            ),
-            node.attrib.get(
-                "content-desc",
-                "",
-            ),
-        )
-
-        if key in known_nodes:
-            continue
-
-        known_nodes.add(
-            key
-        )
-
-        new_nodes.append(
-            {
-                "class": key[0],
-                "resource-id": key[1],
-                "text": key[2],
-                "content-desc": key[3],
-                "attributes": dict(
-                    node.attrib
-                ),
-            }
-        )
-
+        text = node.attrib.get("text")
+        res_id = node.attrib.get("resource-id")
+        key = f"{text}_{res_id}"
+        
+        if (text or res_id) and key not in seen_keys:
+            seen_keys.add(key)
+            new_nodes.append({
+                "text": text,
+                "resource_id": res_id,
+                "bounds": node.attrib.get("bounds")
+            })
     return new_nodes
+
+def get_last_visible_anchor(xml_content: str) -> Optional[Dict]:
+    """Finds the last meaningful visible node to use as a scroll anchor."""
+    root = ET.fromstring(xml_content)
+    meaningful_nodes = []
+    
+    for node in root.iter():
+        text = node.attrib.get("text")
+        if text and len(text) > 2:
+            meaningful_nodes.append({
+                "text": text,
+                "bounds": node.attrib.get("bounds")
+            })
+            
+    return meaningful_nodes[-1] if meaningful_nodes else None
+
+def scroll_using_anchor(driver: Driver, anchor: Dict) -> None:
+    """Scrolls the screen specifically to bring the anchor node into a better position."""
+    # Simple swipe up to advance content when an anchor (like a visible item) is reached
+    swipe_up(driver)
+    time.sleep(1)

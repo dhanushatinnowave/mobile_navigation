@@ -12,13 +12,13 @@
         {
           "node_type": "setting_item",
           "metadata": {
-            "title": null,
+            "title": "Unknown Item",
             "summary": null,
             "resource_id": null,
             "clickable": true,
             "bounds": "[0,156][168,324]",
             "class": "android.widget.ImageButton",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -38,7 +38,7 @@
                 "clickable": true,
                 "bounds": "[0,693][1280,870]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -51,7 +51,7 @@
                 "clickable": true,
                 "bounds": "[0,1023][1280,1200]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -64,7 +64,7 @@
                 "clickable": true,
                 "bounds": "[0,1200][1280,1434]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             }

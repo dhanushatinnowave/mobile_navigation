@@ -12,13 +12,13 @@
         {
           "node_type": "setting_item",
           "metadata": {
-            "title": null,
+            "title": "Unknown Item",
             "summary": null,
             "resource_id": null,
             "clickable": true,
             "bounds": "[0,156][168,324]",
             "class": "android.widget.ImageButton",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -38,7 +38,7 @@
                 "clickable": true,
                 "bounds": "[0,693][1280,927]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -51,7 +51,7 @@
                 "clickable": true,
                 "bounds": "[0,927][1280,1161]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -64,7 +64,7 @@
                 "clickable": true,
                 "bounds": "[0,1161][1280,1338]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -77,7 +77,7 @@
                 "clickable": true,
                 "bounds": "[0,1338][1280,1572]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -90,7 +90,7 @@
                 "clickable": true,
                 "bounds": "[0,1572][1280,1806]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -103,7 +103,7 @@
                 "clickable": true,
                 "bounds": "[0,1806][1280,2040]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -116,7 +116,7 @@
                 "clickable": true,
                 "bounds": "[0,2040][1280,2274]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -129,7 +129,7 @@
                 "clickable": true,
                 "bounds": "[0,2274][1280,2508]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -142,7 +142,7 @@
                 "clickable": true,
                 "bounds": "[0,2508][1280,2742]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             }

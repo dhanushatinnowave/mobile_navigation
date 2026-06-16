@@ -11,7 +11,7 @@
         "clickable": true,
         "bounds": "[652,712][1220,856]",
         "class": "android.view.View",
-        "enabled": "true"
+        "enabled": true
       },
       "children": []
     },
@@ -38,7 +38,7 @@
                 "clickable": true,
                 "bounds": "[48,916][1232,1323]",
                 "class": "android.view.View",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -51,7 +51,7 @@
                 "clickable": true,
                 "bounds": "[497,1431][783,1575]",
                 "class": "android.widget.TextView",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             }
@@ -62,26 +62,26 @@
     {
       "node_type": "setting_item",
       "metadata": {
-        "title": null,
+        "title": "Unknown Item",
         "summary": null,
         "resource_id": null,
         "clickable": true,
         "bounds": "[12,168][156,312]",
         "class": "android.view.View",
-        "enabled": "true"
+        "enabled": true
       },
       "children": []
     },
     {
       "node_type": "setting_item",
       "metadata": {
-        "title": null,
+        "title": "Unknown Item",
         "summary": null,
         "resource_id": null,
         "clickable": true,
         "bounds": "[1124,168][1268,312]",
         "class": "android.view.View",
-        "enabled": "true"
+        "enabled": true
       },
       "children": []
     }

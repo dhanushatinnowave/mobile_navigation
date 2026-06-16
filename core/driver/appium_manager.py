@@ -1,22 +1,33 @@
+"""
+Name: appium_manager.py
+Description: Manages the creation, configuration, and lifecycle of the Appium WebDriver session.
+Used by: main.py
+"""
+
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
+from config.settings import settings
+from _types.types import Driver
 
 class AppiumManager:
+    """Manages the creation and lifecycle of the Appium driver."""
 
-    def create_driver(self):
-        # Code to start Appium server
+    def create_driver(self) -> Driver:
+        """
+        Creates and returns a new Appium driver session based on configuration settings.
+        """
         try:
             options = UiAutomator2Options().load_capabilities({
-                "platformName": "Android",
-                "appium:automationName": "UiAutomator2",
-                "appium:deviceName": "emulator-5554",
-                "appium:platformVersion": "16",
-                "appium:appPackage": "com.android.settings",
-                "appium:appActivity": ".Settings"
+                "platformName": settings.PLATFORM_NAME,
+                "appium:automationName": settings.AUTOMATION_NAME,
+                "appium:deviceName": settings.DEVICE_NAME,
+                "appium:platformVersion": settings.PLATFORM_VERSION,
+                "appium:appPackage": settings.APP_PACKAGE,
+                "appium:appActivity": settings.APP_ACTIVITY
             })
 
-            driver = webdriver.Remote(
-                "http://127.0.0.1:4723",
+            driver: Driver = webdriver.Remote(
+                settings.SERVER_URL,
                 options=options
             )
 
@@ -26,7 +37,10 @@ class AppiumManager:
             print(f"Error occurred while creating Appium driver: {e}")
             raise
 
-    def stop_driver(self, driver):
-        # Code to stop Appium server
-        driver.quit()
-        print("Appium driver stopped successfully.")
+    def stop_driver(self, driver: Driver) -> None:
+        """
+        Quits the Appium driver session.
+        """
+        if driver:
+            driver.quit()
+            print("Appium driver stopped successfully.")

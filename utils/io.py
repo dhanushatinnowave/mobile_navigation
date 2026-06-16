@@ -1,4 +1,8 @@
-"""IO utility module for reading and writing XML and navigation data."""
+"""
+Name: io.py
+Description: IO utility module for reading and writing XML and JSON navigation data.
+Used by: main.py, core/navigation/ordered_explorer.py
+"""
 
 from __future__ import annotations
 

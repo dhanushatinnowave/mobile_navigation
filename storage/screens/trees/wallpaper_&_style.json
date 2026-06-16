@@ -12,13 +12,13 @@
         {
           "node_type": "setting_item",
           "metadata": {
-            "title": null,
+            "title": "Unknown Item",
             "summary": null,
             "resource_id": null,
             "clickable": true,
             "bounds": "[0,156][168,324]",
             "class": "android.widget.ImageButton",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -31,7 +31,7 @@
             "clickable": true,
             "bounds": "[48,324][628,480]",
             "class": "android.widget.FrameLayout",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -44,7 +44,7 @@
             "clickable": true,
             "bounds": "[652,324][1232,480]",
             "class": "android.widget.FrameLayout",
-            "enabled": "true"
+            "enabled": true
           },
           "children": []
         },
@@ -58,13 +58,13 @@
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": "Mon, Jun 15",
+                "title": "Tue, Jun 16",
                 "summary": null,
                 "resource_id": "com.google.android.apps.wallpaper:id/preview",
                 "clickable": true,
                 "bounds": "[376,480][904,1658]",
                 "class": "android.widget.FrameLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -77,98 +77,98 @@
                 "clickable": true,
                 "bounds": "[391,1694][888,1790]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[120,1846][293,2019]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[293,1853][466,2011]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[466,1853][639,2011]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[639,1853][812,2011]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[812,1853][986,2012]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[986,1847][1160,2018]",
                 "class": "android.view.ViewGroup",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[120,2111][378,2369]",
                 "class": "android.widget.FrameLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -181,7 +181,7 @@
                 "clickable": true,
                 "bounds": "[409,2369][871,2537]",
                 "class": "android.widget.TextView",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
@@ -194,20 +194,20 @@
                 "clickable": true,
                 "bounds": "[0,2573][1280,2837]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             },
             {
               "node_type": "setting_item",
               "metadata": {
-                "title": null,
+                "title": "Unknown Item",
                 "summary": null,
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[0,2837][1280,2856]",
                 "class": "android.widget.LinearLayout",
-                "enabled": "true"
+                "enabled": true
               },
               "children": []
             }

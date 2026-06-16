@@ -5,13 +5,13 @@
     {
       "node_type": "setting_item",
       "metadata": {
-        "title": null,
+        "title": "Unknown Item",
         "summary": null,
         "resource_id": null,
         "clickable": true,
         "bounds": "[0,156][144,372]",
         "class": "android.widget.ImageButton",
-        "enabled": "true"
+        "enabled": true
       },
       "children": []
     },
@@ -24,7 +24,7 @@
         "clickable": true,
         "bounds": "[144,156][1280,372]",
         "class": "android.widget.EditText",
-        "enabled": "true"
+        "enabled": true
       },
       "children": []
     },
