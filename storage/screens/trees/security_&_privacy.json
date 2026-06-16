@@ -1,0 +1,115 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.permissioncontroller:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": "Unknown Item",
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": true
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.permissioncontroller:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Unknown Item",
+                "summary": null,
+                "resource_id": "com.android.permissioncontroller:id/issue_card_dismiss_btn",
+                "clickable": true,
+                "bounds": "[1088,1120][1160,1192]",
+                "class": "android.widget.ImageButton",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Set screen lock",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[120,1511][1160,1679]",
+                "class": "android.widget.Button",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "More alerts",
+                "summary": "1",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1751][1280,1973]",
+                "class": "android.widget.FrameLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "App security",
+                "summary": "Play Protect scanning is on",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2150][1280,2384]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Device unlock",
+                "summary": "None",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2384][1280,2618]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Account security",
+                "summary": "Add a Google Account",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2618][1280,2784]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

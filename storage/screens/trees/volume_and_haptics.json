@@ -1,0 +1,89 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": "Unknown Item",
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": true
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Audio will play on",
+                "summary": "This device",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,966][1280,1200]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Phone ringtone",
+                "summary": "Flutey Phone",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2292][1280,2526]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Live Caption",
+                "summary": "Automatically caption speech",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2526][1280,2760]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Unknown Item",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2760][1280,2784]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

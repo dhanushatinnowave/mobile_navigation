@@ -33,7 +33,7 @@
               "node_type": "setting_item",
               "metadata": {
                 "title": "Appium Settings",
-                "summary": "55 minutes ago",
+                "summary": "83 minutes ago",
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[0,846][1280,1080]",
@@ -72,7 +72,7 @@
               "node_type": "setting_item",
               "metadata": {
                 "title": "Screen time",
-                "summary": "40 minutes today",
+                "summary": "41 minutes today",
                 "resource_id": null,
                 "clickable": true,
                 "bounds": "[0,1644][1280,1878]",

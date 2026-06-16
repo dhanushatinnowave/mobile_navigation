@@ -1,0 +1,154 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": "Unknown Item",
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": true
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Open Personal Safety",
+                "summary": null,
+                "resource_id": "com.android.settings:id/button",
+                "clickable": true,
+                "bounds": "[48,717][700,861]",
+                "class": "android.widget.Button",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Medical information",
+                "summary": "Name, blood type and more",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,885][1280,1119]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Emergency contacts",
+                "summary": "No information",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1119][1280,1353]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Emergency SOS",
+                "summary": "On",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1353][1280,1587]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Crisis alerts",
+                "summary": "Sign in to Personal Safety",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1587][1280,1821]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Emergency Location Service",
+                "summary": "On",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1821][1280,2055]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Earthquake alerts",
+                "summary": "On",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2055][1280,2289]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Unknown tracker alerts",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2289][1280,2466]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Wireless emergency alerts",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,2466][1280,2643]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "setting_item",
+      "metadata": {
+        "title": "Unknown Item",
+        "summary": null,
+        "resource_id": null,
+        "clickable": true,
+        "bounds": "[0,168][168,336]",
+        "class": "android.widget.ImageButton",
+        "enabled": true
+      },
+      "children": []
+    },
+    {
+      "node_type": "setting_item",
+      "metadata": {
+        "title": "Unknown Item",
+        "summary": null,
+        "resource_id": null,
+        "clickable": true,
+        "bounds": "[1124,180][1280,324]",
+        "class": "android.widget.ImageView",
+        "enabled": true
+      },
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "node_type": "screen",
+  "metadata": {},
+  "children": [
+    {
+      "node_type": "scroll_container",
+      "metadata": {
+        "scrollable": true,
+        "resource_id": "com.android.settings:id/content_parent"
+      },
+      "children": [
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": "Unknown Item",
+            "summary": null,
+            "resource_id": null,
+            "clickable": true,
+            "bounds": "[0,156][168,324]",
+            "class": "android.widget.ImageButton",
+            "enabled": true
+          },
+          "children": []
+        },
+        {
+          "node_type": "setting_item",
+          "metadata": {
+            "title": "Use location",
+            "summary": null,
+            "resource_id": "com.android.settings:id/switch_bar",
+            "clickable": true,
+            "bounds": "[0,693][1280,1014]",
+            "class": "android.widget.LinearLayout",
+            "enabled": true
+          },
+          "children": []
+        },
+        {
+          "node_type": "scroll_container",
+          "metadata": {
+            "scrollable": true,
+            "resource_id": "com.android.settings:id/recycler_view"
+          },
+          "children": [
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "See all",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1344][1280,1521]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "App location permissions",
+                "summary": "6 of 14 apps have access to location",
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1521][1280,1755]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            },
+            {
+              "node_type": "setting_item",
+              "metadata": {
+                "title": "Location services",
+                "summary": null,
+                "resource_id": null,
+                "clickable": true,
+                "bounds": "[0,1755][1280,1932]",
+                "class": "android.widget.LinearLayout",
+                "enabled": true
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
