@@ -1,17 +1,26 @@
 """
 Name: builder.py
 Description: Transforms RawNode trees into SemanticNode trees by filtering noise and identifying clickable UI components.
+            Uses NodeFactory for consistent node creation.
+            Filters out empty and meaningless nodes.
 Used by: main.py, core/navigation/ordered_explorer.py
 """
 
 from typing import List, Optional
 from core.hierarchy._types import RawNode
-from core.hierarchy.models import SemanticNode
+from core.models.semantic_node import SemanticNode
+from core.factory.node_factory import NodeFactory
+
 
 class HierarchyBuilder:
     """
     Transforms a RawNode tree (from XML) into a SemanticNode tree.
-    Filters out noise and groups elements into meaningful UI components.
+    
+    Key features:
+    - Filters out noise and empty nodes
+    - Uses NodeFactory for consistent creation
+    - Eliminates "Unknown Item" nodes
+    - Identifies semantically meaningful UI components
     """
 
     IMPORTANT_ATTRIBUTES = {
@@ -23,8 +32,10 @@ class HierarchyBuilder:
     def build(self, root: RawNode) -> SemanticNode:
         """
         Builds the semantic tree starting from a root RawNode.
+        
+        Returns a SemanticNode (runtime format with full metadata).
         """
-        screen = SemanticNode(node_type="screen")
+        screen = NodeFactory.create_screen(title="screen")
         self._walk(raw=root, parent=screen)
         return screen
     
@@ -52,43 +63,70 @@ class HierarchyBuilder:
             texts.extend(self._extract_all_texts(child))
         return texts
     
-    def _create_setting_item(self, node: RawNode) -> SemanticNode:
-        """Creates a 'setting_item' SemanticNode based on visibility-heuristics."""
+    def _should_create_node(self, title: Optional[str]) -> bool:
+        """
+        Determine if a node with this title should be created.
+        
+        Filters out:
+        - Empty/whitespace titles
+        - "Unknown Item" placeholder nodes
+        - "Unknown" generic fallback
+        
+        Returns:
+            True if node should be created, False if it's noise
+        """
+        if not title or not title.strip():
+            return False
+        if title == "Unknown Item":
+            return False
+        if title == "Unknown":
+            return False
+        return True
+    
+    def _create_setting_item(self, node: RawNode) -> Optional[SemanticNode]:
+        """
+        Creates a 'setting_item' SemanticNode if title is meaningful.
+        
+        Returns None if the extracted title is empty/meaningless.
+        """
         texts = self._extract_all_texts(node)
-        title = texts[0] if texts else "Unknown Item"
+        title = texts[0] if texts else None
+        
+        # Filter out meaningless nodes early
+        if not self._should_create_node(title):
+            return None
+        
         summary = texts[1] if len(texts) > 1 else None
         
-        return SemanticNode(
-            node_type="setting_item",
-            metadata={
-                "title": title,
-                "summary": summary,
-                "resource_id": node.attributes.get("resource-id"),
-                "clickable": True,
-                "bounds": node.attributes.get("bounds"),
-                "class": node.attributes.get("class"),
-                "enabled": node.attributes.get("enabled") == "true"
-            }
+        # Use NodeFactory for consistent creation
+        return NodeFactory.create_setting(
+            title=title,
+            summary=summary,
+            resource_id=node.attributes.get("resource-id"),
+            bounds=node.attributes.get("bounds"),
+            class_name=node.attributes.get("class")
         )
     
     def _walk(self, raw: RawNode, parent: SemanticNode) -> None:
-        """Recursive DFS walk to filter and transform the tree."""
+        """
+        Recursive DFS walk to filter and transform the tree.
+        
+        Skips meaningless nodes and uses NodeFactory for creation.
+        """
         current_parent = parent
 
         if self._is_scroll_container(raw):
-            scroll_node = SemanticNode(
-                node_type="scroll_container",
-                metadata={
-                    "scrollable": True,
-                    "resource_id": raw.attributes.get("resource-id")
-                }
+            # Use NodeFactory for consistent creation
+            scroll_node = NodeFactory.create_scroll_container(
+                resource_id=raw.attributes.get("resource-id")
             )
             parent.children.append(scroll_node)
             current_parent = scroll_node
         elif self._is_clickable_element(raw):
-            # If clickable, we wrap it as a setting item and stop recursion for its subtree
+            # If clickable, wrap as a setting item and stop recursion
             item = self._create_setting_item(raw)
-            parent.children.append(item)
+            if item is not None:  # Only add if meaningful
+                parent.children.append(item)
             return
 
         for child in raw.children:

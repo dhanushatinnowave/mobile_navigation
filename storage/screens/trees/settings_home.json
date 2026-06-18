@@ -1,306 +1,138 @@
 {
   "node_type": "screen",
-  "metadata": {
-    "title": "Settings Home (Full)"
-  },
+  "title": "Settings Home (Full)",
+  "summary": null,
   "children": [
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Search Settings",
-        "summary": null,
-        "resource_id": "com.android.settings:id/search_action_bar",
-        "clickable": true,
-        "bounds": "[48,180][1232,396]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Search Settings",
+      "summary": null,
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Google",
-        "summary": "Services & preferences",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,444][1280,726]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Google",
+      "summary": "Services & preferences",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Network & internet",
-        "summary": "Mobile, Wi‑Fi, hotspot",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,726][1280,960]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Network & internet",
+      "summary": "Mobile, Wi‑Fi, hotspot",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Connected devices",
-        "summary": "Bluetooth, pairing",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,960][1280,1242]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Connected devices",
+      "summary": "Bluetooth, pairing",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Apps",
-        "summary": "Assistant, recent apps, default apps",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1242][1280,1476]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Apps",
+      "summary": "Assistant, recent apps, default apps",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Notifications",
-        "summary": "Notification history, conversations",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1476][1280,1710]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Notifications",
+      "summary": "Notification history, conversations",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Sound & vibration",
-        "summary": "Volume and haptics",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1710][1280,1944]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Sound & vibration",
+      "summary": "Volume and haptics",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Modes",
-        "summary": "Do Not Disturb, Bedtime",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1944][1280,2178]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Modes",
+      "summary": "Do Not Disturb, Bedtime",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Display & touch",
-        "summary": "Dark theme, font size, touch",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2178][1280,2412]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Display & touch",
+      "summary": "Dark theme, font size, touch",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Wallpaper & style",
-        "summary": "Colors, themed icons, app grid",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2412][1280,2694]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Wallpaper & style",
+      "summary": "Colors, themed icons, app grid",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Storage",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2694][1280,2784]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Storage",
+      "summary": null,
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Volume and haptics",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,444][1280,541]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Volume and haptics",
+      "summary": null,
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Battery",
-        "summary": "Charged",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1525][1280,1759]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Battery",
+      "summary": "Charged",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "System",
-        "summary": "Languages, gestures, time, backup",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1759][1280,1993]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "System",
+      "summary": "Languages, gestures, time, backup",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "About emulated device",
-        "summary": "sdk_gphone64_x86_64",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1993][1280,2275]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "About emulated device",
+      "summary": "sdk_gphone64_x86_64",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Security & privacy",
-        "summary": "App security, device lock, permissions",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2275][1280,2509]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Security & privacy",
+      "summary": "App security, device lock, permissions",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Location",
-        "summary": "On / 6 apps have access to location",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2509][1280,2743]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Location",
+      "summary": "On / 6 apps have access to location",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Unknown Item",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2743][1280,2784]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Passwords, passkeys & accounts",
+      "summary": "Suggestions for sign-in & autofill",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Passwords, passkeys & accounts",
-        "summary": "Suggestions for sign-in & autofill",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1447][1280,1681]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Digital Wellbeing & parental controls",
+      "summary": "Screen time, app timers, bedtime schedules",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Digital Wellbeing & parental controls",
-        "summary": "Screen time, app timers, bedtime schedules",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1681][1280,1986]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Safety & emergency",
+      "summary": "Emergency SOS, medical info, alerts",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Safety & emergency",
-        "summary": "Emergency SOS, medical info, alerts",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,1986][1280,2268]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Accessibility",
+      "summary": "Display, interaction, audio",
       "children": []
     },
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "Accessibility",
-        "summary": "Display, interaction, audio",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2268][1280,2502]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
-      "children": []
-    },
-    {
-      "node_type": "setting_item",
-      "metadata": {
-        "title": "Tips & support",
-        "summary": "Help articles, phone & chat",
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[0,2502][1280,2784]",
-        "class": "android.widget.LinearLayout",
-        "enabled": true
-      },
+      "title": "Tips & support",
+      "summary": "Help articles, phone & chat",
       "children": []
     }
   ]

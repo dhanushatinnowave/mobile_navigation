@@ -1,123 +1,58 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": "com.android.settings:id/content_parent"
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[0,156][168,324]",
-            "class": "android.widget.ImageButton",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": "com.android.settings:id/recycler_view"
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Device name",
-                "summary": "sdk_gphone64_x86_64",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,846][1280,1080]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Device name",
+              "summary": "sdk_gphone64_x86_64",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Phone number",
-                "summary": "+1 555-123-4567",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1080][1280,1314]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Phone number",
+              "summary": "+1 555-123-4567",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Legal information",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1467][1280,1644]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Legal information",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "SIM status",
-                "summary": "T-Mobile",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1797][1280,2031]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "SIM status",
+              "summary": "T-Mobile",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Model",
-                "summary": "sdk_gphone64_x86_64",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2031][1280,2265]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Model",
+              "summary": "sdk_gphone64_x86_64",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "IMEI",
-                "summary": "867400022047199",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2265][1280,2499]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "IMEI",
+              "summary": "867400022047199",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Android version",
-                "summary": "16",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2499][1280,2733]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Android version",
+              "summary": "16",
               "children": []
             }
           ]

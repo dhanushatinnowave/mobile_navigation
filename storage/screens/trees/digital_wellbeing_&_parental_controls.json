@@ -1,123 +1,52 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": "com.google.android.apps.wellbeing:id/content_parent"
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[0,156][168,324]",
-            "class": "android.widget.ImageButton",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[1136,168][1280,312]",
-            "class": "android.widget.ImageView",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": "com.google.android.apps.wellbeing:id/settings_item_list"
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "TODAY",
-                "summary": "43 minutes",
-                "resource_id": "com.google.android.apps.wellbeing:id/pie_chart_center_labels_container",
-                "clickable": true,
-                "bounds": "[340,1241][940,1526]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "TODAY",
+              "summary": "4 minutes",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "-",
-                "summary": "Unlocks",
-                "resource_id": "com.google.android.apps.wellbeing:id/unlock_count_widget",
-                "clickable": true,
-                "bounds": "[72,1804][640,2079]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "1",
+              "summary": "Unlock",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "1",
-                "summary": "Notification",
-                "resource_id": "com.google.android.apps.wellbeing:id/notification_count_widget",
-                "clickable": true,
-                "bounds": "[640,1804][1208,2079]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "1",
+              "summary": "Notification",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "View activity details",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2079][1280,2256]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "View activity details",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "App limits",
-                "summary": "Set time limits for apps",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2399][1280,2633]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "App limits",
+              "summary": "Set time limits for apps",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Bedtime mode",
-                "summary": "Tap to set up",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2633][1280,2856]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Bedtime mode",
+              "summary": "Tap to set up",
               "children": []
             }
           ]

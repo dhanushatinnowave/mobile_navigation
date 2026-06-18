@@ -1,162 +1,76 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": "com.android.settings:id/content_parent"
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[0,156][168,324]",
-            "class": "android.widget.ImageButton",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": "com.android.settings:id/recycler_view"
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Language & region",
-                "summary": "System languages, app languages, regional preferences, speech",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,693][1280,976]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Language & region",
+              "summary": "System languages, app languages, regional preferences, speech",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Keyboard",
-                "summary": "On-screen keyboard, physical keyboard, tools",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,976][1280,1210]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Keyboard",
+              "summary": "On-screen keyboard, physical keyboard, tools",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Live Translate",
-                "summary": "On",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1210][1280,1444]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Live Translate",
+              "summary": "On",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Navigation mode",
-                "summary": "Gesture navigation",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1444][1280,1678]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Navigation mode",
+              "summary": "Gesture navigation",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Gestures",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1678][1280,1855]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Gestures",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Date & time",
-                "summary": "GMT+05:30 India Standard Time",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1855][1280,2089]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Date & time",
+              "summary": "GMT+05:30 India Standard Time",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Backup",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2089][1280,2266]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Backup",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Software updates",
-                "summary": "Your Pixel is up to date",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2266][1280,2494]",
-                "class": "android.view.View",
-                "enabled": true
-              },
+              "title": "Software updates",
+              "summary": "Your Pixel is up to date",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Rules",
-                "summary": "0 rules",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2494][1280,2728]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Rules",
+              "summary": "0 rules",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Users",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2728][1280,2784]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Users",
+              "summary": null,
               "children": []
             }
           ]

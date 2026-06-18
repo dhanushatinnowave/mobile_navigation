@@ -1,6 +1,8 @@
 """
 Name: ordered_explorer.py
 Description: Logic for systematic exploration of UI elements based on semantic tree order, including scrolling and sub-screen handling.
+            Uses TreeWalker for consistent tree traversal.
+            Uses TreeSerializer for clean JSON persistence.
 Used by: main.py
 """
 
@@ -12,6 +14,8 @@ from appium.webdriver.common.appiumby import AppiumBy
 from core.hierarchy.parser import XMLParser
 from core.hierarchy.builder import HierarchyBuilder
 from core.hierarchy.models import SemanticNode
+from core.traversal.tree_walker import TreeWalker
+from core.serialization.tree_serializer import TreeSerializer
 from utils.io import save_tree_to_file
 from utils.scroll import swipe_up, swipe_down, swipe_to_top
 from _types.types import Driver, Element
@@ -20,6 +24,10 @@ class OrderedExplorer:
     """
     Explores settings in the exact order they appear in the semantic tree.
     Uses real-time DOM analysis to decide when to scroll.
+    
+    Uses:
+    - TreeWalker for finding setting items
+    - TreeSerializer for clean JSON persistence
     """
 
     def __init__(self, driver: Driver):
@@ -28,12 +36,18 @@ class OrderedExplorer:
     def explore_all(self, root_tree: SemanticNode) -> None:
         """
         Main entry point to explore all setting_items in the provided tree.
+        
+        Uses TreeWalker to find items instead of custom recursive functions.
         """
-        target_items = self._get_ordered_items(root_tree)
+        # Use TreeWalker instead of custom _get_ordered_items
+        target_items = TreeWalker.find_nodes(
+            root=root_tree,
+            predicate=lambda n: n.node_type == "setting_item"
+        )
         print(f"\n[OrderedExplorer] Indexed {len(target_items)} items for exploration.")
 
         for index, target_node in enumerate(target_items):
-            title = target_node.metadata.get("title") or "Unknown"
+            title = target_node.title or "Unknown"
             print(f"\n--- [{index + 1}/{len(target_items)}] Target: {title} ---")
 
             if self._locate_and_click(target_node):
@@ -42,21 +56,12 @@ class OrderedExplorer:
             else:
                 print(f"!!! Error: Could not find or reach {title}")
 
-    def _get_ordered_items(self, node: SemanticNode) -> List[SemanticNode]:
-        """Recursive DFS to index all setting_item nodes in document order."""
-        items: List[SemanticNode] = []
-        if node.node_type == "setting_item":
-            items.append(node)
-        for child in node.children:
-            items.extend(self._get_ordered_items(child))
-        return items
-
     def _locate_and_click(self, target_node: SemanticNode) -> bool:
         """
         Scrolls until the element is found and clicked.
         """
-        title = target_node.metadata.get("title")
-        res_id = target_node.metadata.get("resource_id")
+        title = target_node.title
+        res_id = target_node.resource_id
         
         for attempt in range(3):
             element = self._find_element(title, res_id)
@@ -101,7 +106,10 @@ class OrderedExplorer:
         return None
 
     def _capture_and_save_screen(self, title: str) -> None:
-        """Captures the current viewport and saves it as a semantic tree."""
+        """
+        Captures the current viewport and saves it as a semantic tree.
+        Uses TreeSerializer for clean JSON persistence.
+        """
         sleep(2)
         print(f"--- [Sub-Screen] Saving viewport for: {title} ---")
         
@@ -109,10 +117,18 @@ class OrderedExplorer:
         parser = XMLParser.from_xml_string(xml)
         semantic_tree = HierarchyBuilder().build(parser.xml_to_raw_tree())
         
+        # Convert to persisted format (clean JSON)
+        persisted_tree = TreeSerializer.to_persisted(semantic_tree)
+        json_str = TreeSerializer.to_json(persisted_tree)
+        
         safe_name = title.lower().replace(" ", "_").replace("/", "_")
         output_path = Path("storage/screens/trees") / f"{safe_name}.json"
-        save_tree_to_file(semantic_tree, str(output_path))
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         
+        with open(output_path, "w", encoding="utf-8") as f:
+            f.write(json_str)
+        
+        print(f"Saved to {output_path}")
         print("Returning to Home...")
         self._go_back()
 

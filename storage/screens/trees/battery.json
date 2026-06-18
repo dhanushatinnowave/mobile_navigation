@@ -1,84 +1,40 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": "com.android.settings:id/content_parent"
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[0,156][168,324]",
-            "class": "android.widget.ImageButton",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": "com.android.settings:id/recycler_view"
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Battery usage",
-                "summary": "View usage since last full charge",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1132][1280,1366]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Battery usage",
+              "summary": "View usage since last full charge",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Battery Saver",
-                "summary": "Off",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1366][1280,1600]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Battery Saver",
+              "summary": "Off",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Battery widget",
-                "summary": "Add to home screen to see battery levels for your devices",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1600][1280,1834]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Battery widget",
+              "summary": "Add to home screen to see battery levels for your devices",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Battery percentage",
-                "summary": "Show battery percentage in status bar",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1834][1280,2068]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Battery percentage",
+              "summary": "Show battery percentage in status bar",
               "children": []
             }
           ]

@@ -1,136 +1,64 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": "com.android.settings:id/content_parent"
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
-          "node_type": "setting_item",
-          "metadata": {
-            "title": "Unknown Item",
-            "summary": null,
-            "resource_id": null,
-            "clickable": true,
-            "bounds": "[0,156][168,324]",
-            "class": "android.widget.ImageButton",
-            "enabled": true
-          },
-          "children": []
-        },
-        {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": "com.android.settings:id/recycler_view"
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "TalkBack",
-                "summary": "Off / Speak items on screen",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,846][1280,1080]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "TalkBack",
+              "summary": "Off / Speak items on screen",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Display size and text",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1233][1280,1410]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Display size and text",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Color and motion",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1410][1280,1587]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Color and motion",
+              "summary": null,
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Magnification",
-                "summary": "Off / Zoom in on the screen",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1587][1280,1821]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Magnification",
+              "summary": "Off / Zoom in on the screen",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Select to Speak",
-                "summary": "Off / Hear selected text",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,1821][1280,2055]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Select to Speak",
+              "summary": "Off / Hear selected text",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Accessibility Menu",
-                "summary": "Off / Control device via large menu",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2208][1280,2442]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Accessibility Menu",
+              "summary": "Off / Control device via large menu",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Voice Access",
-                "summary": "Off / Control device with voice",
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2442][1280,2676]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Voice Access",
+              "summary": "Off / Control device with voice",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Vibration & haptics",
-                "summary": null,
-                "resource_id": null,
-                "clickable": true,
-                "bounds": "[0,2676][1280,2784]",
-                "class": "android.widget.LinearLayout",
-                "enabled": true
-              },
+              "title": "Vibration & haptics",
+              "summary": null,
               "children": []
             }
           ]

@@ -1,89 +1,39 @@
 {
   "node_type": "screen",
-  "metadata": {},
+  "title": "screen",
+  "summary": null,
   "children": [
     {
       "node_type": "setting_item",
-      "metadata": {
-        "title": "All services",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[652,712][1220,856]",
-        "class": "android.view.View",
-        "enabled": true
-      },
+      "title": "All services",
+      "summary": null,
       "children": []
     },
     {
       "node_type": "scroll_container",
-      "metadata": {
-        "scrollable": true,
-        "resource_id": null
-      },
+      "title": null,
+      "summary": null,
       "children": [
         {
           "node_type": "scroll_container",
-          "metadata": {
-            "scrollable": true,
-            "resource_id": null
-          },
+          "title": null,
+          "summary": null,
           "children": [
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Sign in",
-                "summary": "Sign in to your Google Account to get helpful service recommendations",
-                "resource_id": "Card: Sign in",
-                "clickable": true,
-                "bounds": "[48,916][1232,1323]",
-                "class": "android.view.View",
-                "enabled": true
-              },
+              "title": "Sign in",
+              "summary": "Sign in to your Google Account to get helpful service recommendations",
               "children": []
             },
             {
               "node_type": "setting_item",
-              "metadata": {
-                "title": "Give feedback",
-                "summary": null,
-                "resource_id": "ClickableText",
-                "clickable": true,
-                "bounds": "[497,1431][783,1575]",
-                "class": "android.widget.TextView",
-                "enabled": true
-              },
+              "title": "Give feedback",
+              "summary": null,
               "children": []
             }
           ]
         }
       ]
-    },
-    {
-      "node_type": "setting_item",
-      "metadata": {
-        "title": "Unknown Item",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[12,168][156,312]",
-        "class": "android.view.View",
-        "enabled": true
-      },
-      "children": []
-    },
-    {
-      "node_type": "setting_item",
-      "metadata": {
-        "title": "Unknown Item",
-        "summary": null,
-        "resource_id": null,
-        "clickable": true,
-        "bounds": "[1124,168][1268,312]",
-        "class": "android.view.View",
-        "enabled": true
-      },
-      "children": []
     }
   ]
 }
